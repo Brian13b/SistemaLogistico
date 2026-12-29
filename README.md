@@ -1,115 +1,85 @@
-# 🚛 Sistema Logístico - Plataforma Integral de Gestión de Flotas
+# Sistema Logístico
 
-![Estado del Proyecto](https://img.shields.io/badge/Estado-En%20Desarrollo-green)
-![Licencia](https://img.shields.io/badge/Licencia-MIT-blue)
+**Plataforma de gestión de flotas y logística de transporte**: viajes, clientes, facturación electrónica ARCA, cobranzas, finanzas y seguimiento GPS, sobre una arquitectura de microservicios.
 
-El **Sistema Logístico** es un ecosistema de microservicios diseñado para la gestión integral de transporte, cubriendo desde la administración de recursos hasta el rastreo en tiempo real y la facturación fiscal automatizada.
-
-Diseñado bajo una arquitectura **desacoplada**, garantiza escalabilidad, seguridad a través de un Gateway centralizado y despliegue contenerizado.
+![Python](https://img.shields.io/badge/Python-FastAPI-009688)
+![React](https://img.shields.io/badge/React-Vite-61DAFB)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-336791)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)
 
 ---
 
-## 🏗️ Arquitectura del Ecosistema
+## Qué resuelve
 
-El sistema se compone de módulos independientes que se comunican a través de APIs REST y protocolos TCP:
+| Área | Funcionalidades |
+| :--- | :--- |
+| **Operación** | Vehículos, conductores, viajes y documentación adjunta |
+| **Clientes** | Datos fiscales con validación de CUIT y viajes asociados |
+| **Facturación** | Comprobantes A, B y C con CAE de ARCA, vinculados al viaje y al cliente, con PDF |
+| **Cobranzas** | Vencimientos, facturas vencidas y registro de cobros (transferencia, e-cheq, cheque, efectivo) |
+| **Finanzas** | Ingresos y gastos, con resumen de 1, 3, 6 y 12 meses |
+| **Seguimiento** | Posiciones de los vehículos en el mapa a partir de equipos GPS GT06 |
+
+---
+
+## Arquitectura
 
 ![Arquitectura](imagenes/image.png)
 
-### 🧩 Módulos del Sistema
-| Módulo | Descripción | Tecnologías | Repositorio |
-| :--- | :--- | :--- | :--- |
-| **Frontend** | Interfaz de usuario SPA | React, Redux, Leaflet | [Ver Repo](https://github.com/Brian13b/SistemaLogistico-frontend) |
-| **API Gateway** | Puerta de enlace y seguridad | FastAPI, JWT | [Ver Repo](https://github.com/Brian13b/SistemaLogistico-gateway) |
-| **Backend Core** | Gestión de flota y usuarios | FastAPI, PostgreSQL | [Ver Repo](https://github.com/Brian13b/SistemaLogistico-backend) |
-| **Facturación** | Conexión fiscal AFIP/ARCA | FastAPI, SOAP (Zeep) | [Ver Repo](https://github.com/Brian13b/SistemaLogistico-facturacion) |
-| **Tracking** | Servidor TCP y API GPS | Python Sockets, FastAPI | [Ver Repo](https://github.com/Brian13b/SistemaLogistico-tracking) |
-| **DevOps** | Orquestación Docker | Docker Compose | [Ver Repo](https://github.com/Brian13b/SistemaLogistico-devops) |
+| Módulo | Responsabilidad | Tecnologías |
+| :--- | :--- | :--- |
+| [Frontend](https://github.com/Brian13b/SistemaLogistico-frontend) | Aplicación web | React, Vite, Tailwind CSS, Leaflet, Recharts |
+| [API Gateway](https://github.com/Brian13b/SistemaLogistico-gateway) | Punto de entrada, autenticación y enrutamiento | FastAPI, JWT |
+| [Gestión](https://github.com/Brian13b/SistemaLogistico-backend) | Flota, viajes, clientes y finanzas | FastAPI, SQLAlchemy, PostgreSQL |
+| [Facturación](https://github.com/Brian13b/SistemaLogistico-facturacion) | ARCA (WSAA y WSFEv1), PDF y cobros | FastAPI, Zeep, ReportLab |
+| [Tracking](https://github.com/Brian13b/SistemaLogistico-tracking) | Servidor TCP GT06 y API de posiciones | Python, FastAPI |
+| [DevOps](https://github.com/Brian13b/SistemaLogistico-devops) | Entorno completo con contenedores | Docker Compose |
 
 ---
 
-## 🖥️ Capturas de Pantalla
+## Capturas
 
-| Dashboard | Seguimiento en Vivo |
+| Dashboard | Seguimiento |
 | :---: | :---: |
 | ![Dashboard](imagenes/dashboard.jpg) | ![Seguimiento](imagenes/Seguimiento.jpg) |
 
-| Gestión de Vehículos | Reportes |
+| Vehículos | Reportes |
 | :---: | :---: |
-| ![Vehiculos](imagenes/vehiculos.jpg) | ![Reportes](imagenes/Reportes.jpg) |
+| ![Vehículos](imagenes/vehiculos.jpg) | ![Reportes](imagenes/Reportes.jpg) |
 
 ---
 
-## 🚀 Cómo Empezar (Despliegue Local)
+## Puesta en marcha
 
-Para levantar todo el ecosistema, recomendamos usar el repositorio de infraestructura:
+```bash
+git clone https://github.com/Brian13b/SistemaLogistico-devops.git
+git clone https://github.com/Brian13b/SistemaLogistico-backend.git
+git clone https://github.com/Brian13b/SistemaLogistico-gateway.git
+git clone https://github.com/Brian13b/SistemaLogistico-facturacion.git
+git clone https://github.com/Brian13b/SistemaLogistico-frontend.git
+git clone https://github.com/Brian13b/SistemaLogistico-tracking.git
 
-1.  Clonar el repositorio DevOps:
-    ```bash
-    git clone [https://github.com/Brian13b/SistemaLogistico-devops.git](https://github.com/Brian13b/SistemaLogistico-devops.git)
-    ```
-2.  Configurar las variables de entorno (`.env`) según la documentación.
-3.  Ejecutar con Docker Compose:
-    ```bash
-    docker compose up -d --build
-    ```
+cd SistemaLogistico-devops
+cp .env.example .env   # completar las variables
+docker compose up -d --build
+```
 
----
-
-## 🚀 Roadmap & Próximos Pasos
-
-El proyecto se encuentra en evolución continua, con el objetivo de escalar la arquitectura actual de "Proyecto Final" hacia un producto **SaaS (Software as a Service)** robusto y comercializable.
-
-A continuación se detallan las mejoras planificadas:
-
-### 🏗️ Arquitectura y Escalabilidad
-
-- [ ] **Optimización de Carga de Datos (Server-Side Pagination)**
-  - *Situación actual:* Carga de datasets completos que impacta en el rendimiento del frontend.
-  - *Implementación:* Modificar endpoints de FastAPI para aceptar parámetros `skip` y `limit`. Implementar paginación en base de datos (SQLAlchemy) y virtualización de tablas en React (TanStack Table) para manejar miles de registros fluidamente.
-
-- [ ] **Arquitectura Multi-tenencia (SaaS)**
-  - *Objetivo:* Permitir que múltiples empresas gestionen sus flotas de forma aislada en la misma instancia.
-  - *Implementación:* Estrategia de **"Shared Database, Shared Schema"**.
-    1. Agregar columna `tenant_id` a todas las tablas críticas.
-    2. Middleware en FastAPI para interceptar requests y aplicar **Row Level Security** a nivel de aplicación (filtrado automático por empresa).
-    3. Gestión dinámica de credenciales de ARCA (Certificados por Tenant) para facturación independiente.
-
-- [ ] **Cacheo con Redis**
-  - *Objetivo:* Reducir latencia en lecturas frecuentes.
-  - *Implementación:* Integrar Redis para cachear recursos estáticos o de baja mutabilidad (Marcas, Tipos de carga, Localidades), reduciendo la carga sobre PostgreSQL.
-
-### 🤖 Inteligencia & Automatización
-
-- [ ] **IA Predictiva para Mantenimiento**
-  - *Objetivo:* Anticipar necesidades mecánicas antes de que ocurran fallas.
-  - *Implementación:* Algoritmos de regresión lineal que analizan el historial de consumo de combustible y kilometraje diario para predecir la fecha exacta del próximo servicio técnico, evolucionando hacia modelos de Machine Learning para detección de anomalías.
-
-- [ ] **Dashboard de Rentabilidad**
-  - *Objetivo:* Business Intelligence.
-  - *Implementación:* Endpoints de agregación que crucen datos de `Ingresos (Facturación)` vs `Costos (Combustible estimado + Mantenimiento + Salarios)`, generando gráficos de rentabilidad por unidad.
-
-### 💻 Experiencia de Usuario (UX) y Real-Time
-
-- [ ] **Notificaciones Push y WebSockets**
-  - *Objetivo:* Inmediatez en la toma de decisiones.
-  - *Implementación:* Migración del sistema de alertas (Exceso de velocidad, Vencimientos) a una arquitectura orientada a eventos con **WebSockets**. Integración con la API de Notificaciones del Navegador para avisos "Push" al operador.
-
-- [ ] **App Móvil para Choferes (PWA)**
-  - *Objetivo:* Digitalizar la confirmación de entregas.
-  - *Implementación:* Desarrollo de una Progressive Web App (PWA) ligera para visualización de hoja de ruta y carga de remitos firmados desde el celular.
-
-### 🛠️ DevOps & Calidad de Código
-
-- [ ] **CI/CD Pipelines (GitHub Actions)**
-  - *Objetivo:* Automatizar el ciclo de vida del desarrollo.
-  - *Implementación:* Configuración de workflows para ejecución automática de tests unitarios (PyTest), análisis estático de código (Linting) y despliegue automático a Render tras la aprobación de PRs.
-
-- [ ] **Logs de Auditoría**
-  - *Objetivo:* Seguridad y trazabilidad.
-  - *Implementación:* Middleware que registre cada operación de escritura (`POST`, `PUT`, `DELETE`) en una tabla inmutable `audit_logs`, guardando: *Quién, Cuándo y Qué cambió*.
+Los detalles están en la [guía de puesta en marcha](https://github.com/Brian13b/SistemaLogistico-devops/blob/main/PUESTA_EN_MARCHA.md).
 
 ---
 
-## 👤 Autor
+## Próximos pasos
 
-**Brian Battauz** *Backend & Frontend Developer* [GitHub Profile](https://github.com/Brian13b)
+- Cuenta corriente por cliente, con pagos parciales y facturas de varios viajes
+- Notas de crédito y débito
+- Envío de facturas por correo
+- Soporte multiempresa, con certificado de ARCA propio por empresa
+- Integración continua y despliegue automatizado
+
+---
+
+## Autor
+
+**Brian Battauz** · [GitHub](https://github.com/Brian13b)
+
+Un desarrollo de **GB Soluciones Digitales** · Instagram: [@gbsolucionesdigitales](https://www.instagram.com/gbsolucionesdigitales)
